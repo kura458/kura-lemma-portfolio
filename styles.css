@@ -2112,3 +2112,49 @@ section:target {
   .certificate-preview-toolbar > div { width: 100%; }
   .certificate-preview-toolbar .button { flex: 1; text-align: center; }
 }
+
+/* Distinct navy navigation header across both color themes */
+.site-header {
+  background: linear-gradient(110deg, #071a33 0%, #0b2545 55%, #102f50 100%);
+  border-bottom: 1px solid rgb(56 189 248 / 32%);
+  box-shadow: 0 10px 28px rgb(2 8 23 / 24%);
+}
+
+.site-header .logo,
+.site-header .logo-first,
+.site-header .logo-last {
+  color: #f8fbff;
+}
+
+.site-header .nav-links a {
+  color: #d5e4f5;
+}
+
+.site-header .nav-links a:hover,
+.site-header .nav-links a:focus-visible,
+.site-header .nav-links a[aria-current="page"],
+.site-header .nav-links a[aria-current="location"] {
+  color: #7dd3fc;
+}
+
+.site-header .nav-links a::after {
+  background: #38bdf8;
+}
+
+.site-header .menu-toggle {
+  color: #7dd3fc;
+  border-color: rgb(125 211 252 / 42%);
+  background: rgb(255 255 255 / 5%);
+}
+
+@media (max-width: 650px) {
+  .site-header .nav-links {
+    background: #0b2545;
+    border-color: rgb(125 211 252 / 28%);
+  }
+
+  .site-header .nav-links a:hover,
+  .site-header .nav-links a:focus-visible {
+    background: rgb(56 189 248 / 13%);
+  }
+}
