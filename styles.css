@@ -9,9 +9,11 @@
   color-scheme: dark;
 
   --color-bg: #0b1120;
+  --color-nav: #0b2545;
   --color-surface: #101a2d;
   --color-card: #111c30;
   --color-border: #29364c;
+  --color-success: #22c55e;
   --color-border-light: #334155;
 
   --color-text: #e5e7eb;
@@ -2115,11 +2117,11 @@ section:target {
 
 /* Navigation background only — preserve existing logo and link text styling */
 .site-header {
-  background: #0b2545;
+  background: var(--color-nav);
 }
 
 @media (max-width: 650px) {
   .site-header .nav-links {
-    background: #0b2545;
+    background: var(--color-nav);
   }
 }
