@@ -661,6 +661,68 @@
       }, { rootMargin: "-28% 0px -62% 0px", threshold: 0 });
       document.querySelectorAll("main section[id]").forEach((section) => sectionObserver.observe(section));
     }
-  </script>
+  
+    // Technology badges: reveal a concise explanation on hover, keyboard focus, or tap.
+    const technologyDescriptions = {
+      "HTML": "The markup language used to structure content on web pages.",
+      "HTML5": "The modern HTML standard for semantic, accessible web page structure.",
+      "CSS": "Styles web pages with layouts, colors, spacing, and responsive designs.",
+      "CSS3": "Modern CSS features for responsive layouts, animation, and visual styling.",
+      "JavaScript": "Adds interactivity and dynamic behavior to websites and web applications.",
+      "React": "A JavaScript library for building reusable, component-based user interfaces.",
+      "Java": "An object-oriented programming language used for applications and backend systems.",
+      "Java 21": "A long-term-support Java release used to build modern applications.",
+      "Spring Boot": "A Java framework for creating standalone backend services and REST APIs.",
+      "Python": "A versatile programming language used for scripting, automation, data, and AI.",
+      "PHP": "A server-side language commonly used to build dynamic websites and web APIs.",
+      "C++": "A compiled programming language used for performance-focused software.",
+      "SQL": "A language for querying and managing data in relational databases.",
+      "PostgreSQL": "An open-source relational database known for reliability and advanced SQL features.",
+      "MySQL / MariaDB": "Relational database systems used to store and query application data.",
+      "Git": "A version-control system for tracking code changes and collaborating safely.",
+      "Git & GitHub": "Git tracks code changes; GitHub hosts repositories and supports collaboration.",
+      "GitHub": "A platform for hosting Git repositories, reviewing code, and collaborating.",
+      "Postman": "A tool for sending API requests and inspecting responses during development.",
+      "Android": "A mobile operating system and platform for building Android applications.",
+      "Android Studio": "The official IDE for developing, testing, and debugging Android apps.",
+      "XML": "A markup format used in Android projects to describe layouts and structured data.",
+      "Responsive Design": "An approach that adapts page layouts to different screen sizes.",
+      "Flexbox": "A CSS layout model for arranging and aligning items in one dimension.",
+      "DOM Manipulation": "Using JavaScript to read and update a web page's content and elements.",
+      "NumPy": "A Python library for efficient numerical computing and array operations.",
+      "Matplotlib": "A Python library for creating charts and data visualizations.",
+      "Jupyter": "An interactive notebook environment for code, notes, and experiments.",
+      "Algorithms": "Step-by-step methods for solving computational problems.",
+      "NetBeans": "An integrated development environment for writing and debugging applications.",
+      "Advanced JavaScript": "Deeper JavaScript concepts used to build maintainable interactive applications.",
+      "REST APIs": "HTTP-based interfaces that let applications exchange structured data.",
+      "TypeScript": "JavaScript with static types that help catch errors during development.",
+      "Full-Stack Workflows": "The connected process of building frontend, backend, and database features.",
+      "Accessibility": "Practices that make websites usable by people with different abilities."
+    };
+    document.querySelectorAll(".skill-list li, .tech-list li").forEach((badge) => {
+      const name = badge.textContent.trim();
+      const description = technologyDescriptions[name];
+      if (!description) return;
+      badge.dataset.techName = name;
+      badge.dataset.techDescription = description;
+      badge.setAttribute("tabindex", "0");
+      badge.setAttribute("aria-label", name + ". " + description);
+      badge.addEventListener("click", () => {
+        const wasOpen = badge.classList.contains("is-tooltip-open");
+        document.querySelectorAll(".is-tooltip-open").forEach((item) => item.classList.remove("is-tooltip-open"));
+        if (!wasOpen) badge.classList.add("is-tooltip-open");
+      });
+      badge.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") badge.classList.remove("is-tooltip-open");
+      });
+    });
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".skill-list li, .tech-list li")) {
+        document.querySelectorAll(".is-tooltip-open").forEach((item) => item.classList.remove("is-tooltip-open"));
+      }
+    });
+
+</script>
 </body>
 </html>
