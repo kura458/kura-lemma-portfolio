@@ -2125,3 +2125,76 @@ section:target {
     background: var(--color-nav);
   }
 }
+
+
+/* Technology explanations: hover, keyboard focus, and tap */
+.skill-list li,
+.tech-list li {
+  position: relative;
+  cursor: help;
+  outline-offset: 4px;
+}
+.skill-list li::after,
+.tech-list li::after {
+  position: absolute;
+  z-index: 30;
+  left: 50%;
+  bottom: calc(100% + 12px);
+  width: max-content;
+  max-width: min(260px, 78vw);
+  padding: 11px 13px;
+  border: 1px solid var(--color-accent);
+  border-radius: 9px;
+  background: #101a2d;
+  box-shadow: 0 12px 28px rgb(0 0 0 / 32%);
+  color: #e5e7eb;
+  content: attr(data-tech-name) "\A" attr(data-tech-description);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  font-size: .78rem;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: left;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 5px);
+  transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
+}
+.skill-list li:hover::after,
+.skill-list li:focus-visible::after,
+.skill-list li.is-tooltip-open::after,
+.tech-list li:hover::after,
+.tech-list li:focus-visible::after,
+.tech-list li.is-tooltip-open::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+.skill-group { overflow: visible; }
+:root[data-theme="light"] .skill-list li::after,
+:root[data-theme="light"] .tech-list li::after {
+  background: #fff;
+  color: #172033;
+  border-color: #0284c7;
+  box-shadow: 0 12px 28px rgb(15 23 42 / 16%);
+}
+@media (max-width: 650px) {
+  .skill-list li::after,
+  .tech-list li::after {
+    left: 0;
+    transform: translate(0, 5px);
+  }
+  .skill-list li:hover::after,
+  .skill-list li:focus-visible::after,
+  .skill-list li.is-tooltip-open::after,
+  .tech-list li:hover::after,
+  .tech-list li:focus-visible::after,
+  .tech-list li.is-tooltip-open::after {
+    transform: translate(0, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill-list li::after,
+  .tech-list li::after { transition: none; }
+}
